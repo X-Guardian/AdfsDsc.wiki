@@ -1,0 +1,54 @@
+﻿# AdfsGlobalAuthenticationPolicy
+
+## Parameters
+
+| Parameter | Attribute | DataType | Description | Allowed Values |
+| --- | --- | --- | --- | --- |
+| **FederationServiceName** | Key | String | Specifies the DNS name of the federation service. ||
+| **AdditionalAuthenticationProvider** | Write | String[] | Specifies an array of names of external authentication providers to add to the global policy. ||
+| **AllowAdditionalAuthenticationAsPrimary** | Write | Boolean | Specifying this parameter configures an external authentication provider for second stage authentication in the global policy. ||
+| **ClientAuthenticationMethods** | Write | String[] | Specifying this parameter configures an external authentication provider, for second stage authentication, in the global policy |ClientSecretPostAuthentication, ClientSecretBasicAuthentication, PrivateKeyJWTBearerAuthentication, WindowsIntegratedAuthentication, None|
+| **EnablePaginatedAuthenticationPages** | Write | Boolean | Enable the paginated authentication sign-in experience. This is only supported on Windows Server 2019 and above. ||
+| **DeviceAuthenticationEnabled** | Write | Boolean | Specifies whether device authentication is enabled for the global policy. ||
+| **DeviceAuthenticationMethod** | Write | String | Specifying this parameter configures an external authentication provider, for second stage authentication, in the global policy. |All, ClientTLS, SignedToken|
+| **PrimaryExtranetAuthenticationProvider** | Write | String[] | Specifies an array of names of authentication providers for the primary extranet to add to the global policy. ||
+| **PrimaryIntranetAuthenticationProvider** | Write | String[] | Specifies an array of names of authentication providers for the primary intranet to add to the global policy. ||
+| **WindowsIntegratedFallbackEnabled** | Write | Boolean | Specifies whether fallback to Integrated Windows Authentication is enabled on the intranet. ||
+
+## Description
+
+The AdfsGlobalAuthenticationPolicy DSC resource manages the global authentication policy, which includes the
+providers currently allowed as additional providers in the AdditionalAuthenticationProvider property.
+
+## Examples
+
+### Example 1
+
+This configuration will ...
+
+```powershell
+Configuration AdfsGlobalAuthenticationPolicy_Config
+{
+    param()
+
+    Import-DscResource -ModuleName AdfsDsc
+
+    Node localhost
+    {
+        AdfsGlobalAuthenticationPolicy ContosoGlobalAuthenticationPolicy
+        {
+            FederationServiceName                  = 'sts.contoso.com'
+            AdditionalAuthenticationProvider       = ''
+            AllowAdditionalAuthenticationAsPrimary = $true
+            ClientAuthenticationMethods            = 'ClientSecretPostAuthentication'
+            EnablePaginatedAuthenticationPages     = $true
+            DeviceAuthenticationEnabled            = $true
+            DeviceAuthenticationMethod             = 'All'
+            PrimaryExtranetAuthenticationProvider  = 'FormsAuthentication'
+            PrimaryIntranetAuthenticationProvider  = 'WindowsAuthentication', 'FormsAuthentication', 'MicrosoftPassportAuthentication'
+            WindowsIntegratedFallbackEnabled       = $true
+        }
+    }
+}
+```
+

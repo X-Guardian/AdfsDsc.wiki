@@ -1,0 +1,16 @@
+# AdfsDsc Module
+
+- [AdfsApplicationGroup](AdfsApplicationGroup)
+- [AdfsApplicationPermission](AdfsApplicationPermission)
+- [AdfsCertificate](AdfsCertificate)
+- [AdfsContactPerson](AdfsContactPerson)
+- [AdfsFarm](AdfsFarm)
+- [AdfsFarmNode](AdfsFarmNode)
+- [AdfsGlobalAuthenticationPolicy](AdfsGlobalAuthenticationPolicy)
+- [AdfsGlobalWebContent](AdfsGlobalWebContent)
+- [AdfsNativeClientApplication](AdfsNativeClientApplication)
+- [AdfsOrganization](AdfsOrganization)
+- [AdfsProperties](AdfsProperties)
+- [AdfsRelyingPartyTrust](AdfsRelyingPartyTrust)
+- [AdfsSslCertificate](AdfsSslCertificate)
+- [AdfsWebApiApplication](AdfsWebApiApplication)

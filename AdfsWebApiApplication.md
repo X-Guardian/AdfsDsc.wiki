@@ -1,0 +1,77 @@
+﻿# AdfsWebApiApplication
+
+## Parameters
+
+| Parameter | Attribute | DataType | Description | Allowed Values |
+| --- | --- | --- | --- | --- |
+| **Name** | Key | String | Specifies a name for the Web API application. ||
+| **ApplicationGroupIdentifier** | Required | String | Specifies the ID of an application group for the Web API application. ||
+| **Identifier** | Required | String[] | Specifies an identifier for the Web API application. ||
+| **Description** | Write | String | Specifies a description for the Web API application. ||
+| **Ensure** | Write | String | Specifies whether the Web API application should be present or absent. Default value is 'Present'. |Present, Absent|
+| **AllowedAuthenticationClassReferences** | Write | String[] | Specifies an array of allow authentication class references. ||
+| **ClaimsProviderName** | Write | String[] | Specifies an array of claims provider names that you can configure for a relying party trust for Home Realm Discovery (HRD) scenario. ||
+| **IssuanceAuthorizationRules** | Write | String | Specifies the issuance authorization rules. ||
+| **DelegationAuthorizationRules** | Write | String | Specifies delegation authorization rules. ||
+| **ImpersonationAuthorizationRules** | Write | String | Specifies the impersonation authorization rules. ||
+| **IssuanceTransformRules** | Write | String | Specifies the issuance transform rules. ||
+| **AdditionalAuthenticationRules** | Write | String | Specifies additional authentication rules. ||
+| **AccessControlPolicyName** | Write | String | Specifies the name of an access control policy. ||
+| **NotBeforeSkew** | Write | Sint32 | Specifies the not before skew value. ||
+| **TokenLifetime** | Write | Sint32 | Specifies the token lifetime. ||
+| **AlwaysRequireAuthentication** | Write | Boolean | Indicates that this Web API application role always requires authentication, even if it previously authenticated credentials for access. Specify this parameter to require users to always supply credentials to access sensitive resources. ||
+| **AllowedClientTypes** | Write | String | Specifies allowed client types. |None, Public, Confidential|
+| **IssueOAuthRefreshTokensTo** | Write | String | Specifies the refresh token issuance device types. |NoDevice, WorkplaceJoinedDevices, AllDevices|
+| **RefreshTokenProtectionEnabled** | Write | Boolean | Indicates whether refresh token protection is enabled. ||
+| **RequestMFAFromClaimsProviders** | Write | Boolean | Indicates that the request MFA from claims providers option is used. ||
+
+## Description
+
+The AdfsWebApiApplication DSC resource manages Web API Applications within Active Directory Federation
+Services. Web Api Applications are a construct that represents a web API secured by ADFS.
+
+## Requirements
+
+* Target machine must be running ADFS on Windows Server 2016 or above to use this resource.
+
+## Examples
+
+### Example 1
+
+This configuration will ...
+
+```powershell
+Configuration AdfsWebApiApplication_Config
+{
+    param()
+
+    Import-DscResource -ModuleName AdfsDsc
+
+    Node localhost
+    {
+        AdfsWebApiApplication WebApiApp1
+        {
+            Name                                 = 'AppGroup1 - Web API'
+            ApplicationGroupIdentifier           = 'AppGroup1'
+            Identifier                           = 'e7bfb303-c5f6-4028-a360-b6293d41338c'
+            Description                          = 'App1 Web Api'
+            AccessControlPolicyName              = 'Permit everyone'
+            IssuanceTransformRules               = $LdapClaimsTransformRule + $EmitGroupClaimsTransformRule
+            AllowedAuthenticationClassReferences = ''
+            ClaimsProviderName                   = ''
+            IssuanceAuthorizationRules           = ''
+            DelegationAuthorizationRules         = ''
+            ImpersonationAuthorizationRules      = ''
+            AdditionalAuthenticationRules        = ''
+            NotBeforeSkew                        = 5
+            TokenLifetime                        = 90
+            AlwaysRequireAuthentication          = $false
+            AllowedClientTypes                   = 'Public'
+            IssueOAuthRefreshTokensTo            = 'AllDevices'
+            RefreshTokenProtectionEnabled        = $true
+            RequestMFAFromClaimsProviders        = $true
+        }
+    }
+}
+```
+
