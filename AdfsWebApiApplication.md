@@ -2,28 +2,28 @@
 
 ## Parameters
 
-| Parameter | Attribute | DataType | Description | Allowed Values |
-| --- | --- | --- | --- | --- |
-| **Name** | Key | String | Specifies a name for the Web API application. ||
-| **ApplicationGroupIdentifier** | Required | String | Specifies the ID of an application group for the Web API application. ||
-| **Identifier** | Required | String[] | Specifies an identifier for the Web API application. ||
-| **Description** | Write | String | Specifies a description for the Web API application. ||
-| **Ensure** | Write | String | Specifies whether the Web API application should be present or absent. Default value is 'Present'. |Present, Absent|
-| **AllowedAuthentication ClassReferences** | Write | String[] | Specifies an array of allow authentication class references. ||
-| **ClaimsProviderName** | Write | String[] | Specifies an array of claims provider names that you can configure for a relying party trust for Home Realm Discovery (HRD) scenario. ||
-| **IssuanceAuthorization Rules** | Write | String | Specifies the issuance authorization rules. ||
-| **DelegationAuthorization Rules** | Write | String | Specifies delegation authorization rules. ||
-| **ImpersonationAuthorization Rules** | Write | String | Specifies the impersonation authorization rules. ||
-| **IssuanceTransformRules** | Write | MSFT_AdfsIssuance TransformRule | Specifies the issuance transform rules. ||
-| **AdditionalAuthentication Rules** | Write | String | Specifies additional authentication rules. ||
-| **AccessControlPolicy Name** | Write | String | Specifies the name of an access control policy. ||
-| **NotBeforeSkew** | Write | Sint32 | Specifies the not before skew value. ||
-| **TokenLifetime** | Write | Sint32 | Specifies the token lifetime. ||
-| **AlwaysRequireAuthentication** | Write | Boolean | Indicates that this Web API application role always requires authentication, even if it previously authenticated credentials for access. Specify this parameter to require users to always supply credentials to access sensitive resources. ||
-| **AllowedClientTypes** | Write | String[] | Specifies allowed client types. |None, Public, Confidential|
-| **IssueOAuthRefreshTokens To** | Write | String | Specifies the refresh token issuance device types. |NoDevice, WorkplaceJoinedDevices, AllDevices|
-| **RefreshTokenProtection Enabled** | Write | Boolean | Indicates whether refresh token protection is enabled. ||
-| **RequestMFAFromClaims Providers** | Write | Boolean | Indicates that the request MFA from claims providers option is used. ||
+| Parameter | Properties | Description | Allowed Values |
+| --- | --- | --- | --- |
+| **Name** | Key - String | Specifies a name for the Web API application. ||
+| **ApplicationGroupIdentifier** | Required - String | Specifies the ID of an application group for the Web API application. ||
+| **Identifier** | Required - String[] | Specifies an identifier for the Web API application. ||
+| **Description** | Write - String | Specifies a description for the Web API application. ||
+| **Ensure** | Write - String | Specifies whether the Web API application should be present or absent. Default value is 'Present'. |Present, Absent|
+| **AllowedAuthentication ClassReferences** | Write - String[] | Specifies an array of allow authentication class references. ||
+| **ClaimsProviderName** | Write - String[] | Specifies an array of claims provider names that you can configure for a relying party trust for Home Realm Discovery (HRD) scenario. ||
+| **IssuanceAuthorization Rules** | Write - String | Specifies the issuance authorization rules. ||
+| **DelegationAuthorization Rules** | Write - String | Specifies delegation authorization rules. ||
+| **ImpersonationAuthorization Rules** | Write - String | Specifies the impersonation authorization rules. ||
+| **IssuanceTransformRules** | Write - MSFT_AdfsIssuanceTransformRule | Specifies the issuance transform rules. ||
+| **AdditionalAuthentication Rules** | Write - String | Specifies additional authentication rules. ||
+| **AccessControlPolicy Name** | Write - String | Specifies the name of an access control policy. ||
+| **NotBeforeSkew** | Write - Sint32 | Specifies the not before skew value. ||
+| **TokenLifetime** | Write - Sint32 | Specifies the token lifetime. ||
+| **AlwaysRequireAuthentication** | Write - Boolean | Indicates that this Web API application role always requires authentication, even if it previously authenticated credentials for access. Specify this parameter to require users to always supply credentials to access sensitive resources. ||
+| **AllowedClientTypes** | Write - String[] | Specifies allowed client types. |None, Public, Confidential|
+| **IssueOAuthRefreshTokens To** | Write - String | Specifies the refresh token issuance device types. |NoDevice, WorkplaceJoinedDevices, AllDevices|
+| **RefreshTokenProtection Enabled** | Write - Boolean | Indicates whether refresh token protection is enabled. ||
+| **RequestMFAFromClaims Providers** | Write - Boolean | Indicates that the request MFA from claims providers option is used. ||
 
 ## Description
 
