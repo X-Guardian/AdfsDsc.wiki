@@ -2,13 +2,13 @@
 
 ## Parameters
 
-| Parameter | Attribute | DataType | Description | Allowed Values |
-| --- | --- | --- | --- | --- |
-| **ClientRoleIdentifier** | Key | String | Specifies a client role identifier. ||
-| **ServerRoleIdentifier** | Key | String | Specifies a server role identifier. ||
-| **ScopeNames** | Write | String[] | Specifies an array of scope names. ||
-| **Description** | Write | String | Specifies a description for the Application Permission. ||
-| **Ensure** | Write | String | Specifies whether the Application Permission should be present or absent. Default value is 'Present'. |Present, Absent|
+| Parameter | Properties | Description | Allowed Values |
+| --- | --- | --- | --- |
+| **ClientRoleIdentifier** | Key - String | Specifies a client role identifier. ||
+| **ServerRoleIdentifier** | Key - String | Specifies a server role identifier. ||
+| **ScopeNames** | Write - String[] | Specifies an array of scope names. ||
+| **Description** | Write - String | Specifies a description for the Application Permission. ||
+| **Ensure** | Write - String | Specifies whether the Application Permission should be present or absent. Default value is 'Present'. |Present, Absent|
 
 ## Description
 
@@ -23,7 +23,7 @@ Services.
 
 ### Example 1
 
-This configuration will ...
+This configuration will grant application permission in Active Directory Federation Services (AD FS).
 
 ```powershell
 Configuration AdfsApplicationPermission_Config
@@ -34,8 +34,8 @@ Configuration AdfsApplicationPermission_Config
     {
         AdfsApplicationPermission AppPermission1
         {
-            ClientRoleIdentifier = 'c28bcb5d-ef46-47ed-b520-4f5ac605a082'
-            ServerRoleIdentifier = 'c28bcb5d-ef46-47ed-b520-4f5ac605a082'
+            ClientRoleIdentifier = 'e7bfb303-c5f6-4028-a360-b6293d41338c'
+            ServerRoleIdentifier = 'e7bfb303-c5f6-4028-a360-b6293d41338c'
             Description          = "This is the AppPermission1 Description"
             ScopeNames           = 'openid'
         }

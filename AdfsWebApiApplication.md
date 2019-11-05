@@ -14,7 +14,7 @@
 | **Issuance AuthorizationRules** | Write - String | Specifies the issuance authorization rules. ||
 | **Delegation AuthorizationRules** | Write - String | Specifies delegation authorization rules. ||
 | **Impersonation AuthorizationRules** | Write - String | Specifies the impersonation authorization rules. ||
-| **IssuanceTransform Rules** | Write - TransformRule | Specifies the issuance transform rules. ||
+| **IssuanceTransform Rules** | Write - MSFT_AdfsIssuanceTransformRule | Specifies the issuance transform rules. ||
 | **Additional AuthenticationRules** | Write - String | Specifies additional authentication rules. ||
 | **AccessControlPolicy Name** | Write - String | Specifies the name of an access control policy. ||
 | **NotBeforeSkew** | Write - Sint32 | Specifies the not before skew value. ||

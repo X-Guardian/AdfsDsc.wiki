@@ -2,11 +2,11 @@
 
 ## Parameters
 
-| Parameter | Attribute | DataType | Description | Allowed Values |
-| --- | --- | --- | --- | --- |
-| **CertificateType** | Key | String | Specifies the certificate type, must be 'Https-Binding'. |Https-Binding|
-| **Thumbprint** | Required | String | Specifies the thumbprint of the certificate to use. ||
-| **RemoteCredential** | Write | PSCredential | Specifies the credential to use to connect to WinRM on all the members of the ADFS farm. ||
+| Parameter | Properties | Description | Allowed Values |
+| --- | --- | --- | --- |
+| **CertificateType** | Key - String | Specifies the certificate type, must be 'Https-Binding'. |Https-Binding|
+| **Thumbprint** | Required - String | Specifies the thumbprint of the certificate to use. ||
+| **RemoteCredential** | Write - PSCredential | Specifies the credential to use to connect to WinRM on all the members of the ADFS farm. ||
 
 ## Description
 
@@ -23,7 +23,8 @@ all remote nodes and using the standard HTTP listener.
 
 ### Example 1
 
-This configuration will ...
+This configuration will set the specified certificate for HTTPS bindings for AD FS using the remote credential
+to connect to all the federation servers in the farm.
 
 ```powershell
 Configuration AdfsSslCertificate_Config
@@ -43,7 +44,7 @@ Configuration AdfsSslCertificate_Config
         AdfsSslCertificate SslCertificate
         {
             CertificateType  = 'Https-Binding'
-            Thumbprint       = 'cb779e674ae6921682d01d055a4315c786160a7b'
+            Thumbprint       = 'FC85DDB0FC58E63D8CB52654F22E4BE7900FE349'
             RemoteCredential = $Credential
         }
     }

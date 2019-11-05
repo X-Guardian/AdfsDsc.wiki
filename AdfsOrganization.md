@@ -2,12 +2,12 @@
 
 ## Parameters
 
-| Parameter | Attribute | DataType | Description | Allowed Values |
-| --- | --- | --- | --- | --- |
-| **FederationServiceName** | Key | String | Specifies the name of the Federation Service. ||
-| **Name** | Required | String | Specifies the name of the organization. ||
-| **DisplayName** | Required | String | Specifies the display name of the organization. ||
-| **OrganizationUrl** | Required | String | Specifies the URL of the organization. ||
+| Parameter | Properties | Description | Allowed Values |
+| --- | --- | --- | --- |
+| **FederationService Name** | Key - String | Specifies the name of the Federation Service. ||
+| **Name** | Required - String | Specifies the name of the organization. ||
+| **DisplayName** | Required - String | Specifies the display name of the organization. ||
+| **OrganizationUrl** | Required - String | Specifies the URL of the organization. ||
 
 ## Description
 
@@ -18,7 +18,8 @@ the federation metadata for the Federation Service.
 
 ### Example 1
 
-This configuration will ...
+This configuration will set organization information that is published in the federation metadata for the
+Federation Service.
 
 ```powershell
 Configuration AdfsOrganization_Config
