@@ -9,21 +9,21 @@
 | **Identifier** | Required | String[] | Specifies an identifier for the Web API application. ||
 | **Description** | Write | String | Specifies a description for the Web API application. ||
 | **Ensure** | Write | String | Specifies whether the Web API application should be present or absent. Default value is 'Present'. |Present, Absent|
-| **AllowedAuthenticationClassReferences** | Write | String[] | Specifies an array of allow authentication class references. ||
+| **AllowedAuthentication ClassReferences** | Write | String[] | Specifies an array of allow authentication class references. ||
 | **ClaimsProviderName** | Write | String[] | Specifies an array of claims provider names that you can configure for a relying party trust for Home Realm Discovery (HRD) scenario. ||
-| **IssuanceAuthorizationRules** | Write | String | Specifies the issuance authorization rules. ||
-| **DelegationAuthorizationRules** | Write | String | Specifies delegation authorization rules. ||
-| **ImpersonationAuthorizationRules** | Write | String | Specifies the impersonation authorization rules. ||
-| **IssuanceTransformRules** | Write | String | Specifies the issuance transform rules. ||
-| **AdditionalAuthenticationRules** | Write | String | Specifies additional authentication rules. ||
-| **AccessControlPolicyName** | Write | String | Specifies the name of an access control policy. ||
+| **IssuanceAuthorization Rules** | Write | String | Specifies the issuance authorization rules. ||
+| **DelegationAuthorization Rules** | Write | String | Specifies delegation authorization rules. ||
+| **ImpersonationAuthorization Rules** | Write | String | Specifies the impersonation authorization rules. ||
+| **IssuanceTransformRules** | Write | MSFT_AdfsIssuanceTransformRule | Specifies the issuance transform rules. ||
+| **AdditionalAuthentication Rules** | Write | String | Specifies additional authentication rules. ||
+| **AccessControlPolicy Name** | Write | String | Specifies the name of an access control policy. ||
 | **NotBeforeSkew** | Write | Sint32 | Specifies the not before skew value. ||
 | **TokenLifetime** | Write | Sint32 | Specifies the token lifetime. ||
 | **AlwaysRequireAuthentication** | Write | Boolean | Indicates that this Web API application role always requires authentication, even if it previously authenticated credentials for access. Specify this parameter to require users to always supply credentials to access sensitive resources. ||
-| **AllowedClientTypes** | Write | String | Specifies allowed client types. |None, Public, Confidential|
-| **IssueOAuthRefreshTokensTo** | Write | String | Specifies the refresh token issuance device types. |NoDevice, WorkplaceJoinedDevices, AllDevices|
-| **RefreshTokenProtectionEnabled** | Write | Boolean | Indicates whether refresh token protection is enabled. ||
-| **RequestMFAFromClaimsProviders** | Write | Boolean | Indicates that the request MFA from claims providers option is used. ||
+| **AllowedClientTypes** | Write | String[] | Specifies allowed client types. |None, Public, Confidential|
+| **IssueOAuthRefreshTokens To** | Write | String | Specifies the refresh token issuance device types. |NoDevice, WorkplaceJoinedDevices, AllDevices|
+| **RefreshTokenProtection Enabled** | Write | Boolean | Indicates whether refresh token protection is enabled. ||
+| **RequestMFAFromClaims Providers** | Write | Boolean | Indicates that the request MFA from claims providers option is used. ||
 
 ## Description
 
@@ -38,7 +38,8 @@ Services. Web Api Applications are a construct that represents a web API secured
 
 ### Example 1
 
-This configuration will ...
+This configuration will add a Web API application role to an application in Active Directory Federation
+Services (AD FS).
 
 ```powershell
 Configuration AdfsWebApiApplication_Config
@@ -56,20 +57,150 @@ Configuration AdfsWebApiApplication_Config
             Identifier                           = 'e7bfb303-c5f6-4028-a360-b6293d41338c'
             Description                          = 'App1 Web Api'
             AccessControlPolicyName              = 'Permit everyone'
-            IssuanceTransformRules               = $LdapClaimsTransformRule + $EmitGroupClaimsTransformRule
-            AllowedAuthenticationClassReferences = ''
-            ClaimsProviderName                   = ''
-            IssuanceAuthorizationRules           = ''
-            DelegationAuthorizationRules         = ''
-            ImpersonationAuthorizationRules      = ''
-            AdditionalAuthenticationRules        = ''
-            NotBeforeSkew                        = 5
-            TokenLifetime                        = 90
             AlwaysRequireAuthentication          = $false
-            AllowedClientTypes                   = 'Public'
+            AllowedClientTypes                   = 'Public', 'Confidential'
             IssueOAuthRefreshTokensTo            = 'AllDevices'
+            NotBeforeSkew                        = 0
             RefreshTokenProtectionEnabled        = $true
-            RequestMFAFromClaimsProviders        = $true
+            RequestMFAFromClaimsProviders        = $false
+            TokenLifetime                        = 0
+        }
+    }
+}
+```
+
+### Example 2
+
+This configuration will add a Web API application role to an application in Active Directory Federation
+Services (AD FS).
+
+```powershell
+Configuration AdfsWebApiApplication_LdapClaims_IssuanceTransformRules_Config
+{
+    param()
+
+    Import-DscResource -ModuleName AdfsDsc
+
+    Node localhost
+    {
+        AdfsWebApiApplication WebApiApp1
+        {
+            Name                          = 'AppGroup1 - Web API'
+            ApplicationGroupIdentifier    = 'AppGroup1'
+            Identifier                    = 'e7bfb303-c5f6-4028-a360-b6293d41338c'
+            Description                   = 'App1 Web Api'
+            AccessControlPolicyName       = 'Permit everyone'
+            AlwaysRequireAuthentication   = $false
+            AllowedClientTypes            = 'Public', 'Confidential'
+            IssueOAuthRefreshTokensTo     = 'AllDevices'
+            NotBeforeSkew                 = 0
+            RefreshTokenProtectionEnabled = $true
+            RequestMFAFromClaimsProviders = $false
+            TokenLifetime                 = 0
+            IssuanceTransformRules        = @(
+                MSFT_AdfsIssuanceTransformRule
+                {
+                    TemplateName   = 'LdapClaims'
+                    Name           = 'App1 Ldap Claims'
+                    AttributeStore = 'Active Directory'
+                    LdapMapping    = @(
+                        MSFT_AdfsLdapMapping
+                        {
+                            LdapAttribute     = 'mail'
+                            OutgoingClaimType = 'http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress'
+                        }
+                        MSFT_AdfsLdapMapping
+                        {
+                            LdapAttribute     = 'sn'
+                            OutgoingClaimType = 'http://schemas.xmlsoap.org/ws/2005/05/identity/claims/surname'
+                        }
+                    )
+                }
+            )
+        }
+    }
+}
+```
+
+### Example 3
+
+This configuration will add a Web API application role to an application in Active Directory Federation
+Services (AD FS).
+
+```powershell
+Configuration AdfsWebApiApplication_EmitGroupClaims_IssuanceTransformRules_Config
+{
+    param()
+
+    Import-DscResource -ModuleName AdfsDsc
+
+    Node localhost
+    {
+        AdfsWebApiApplication WebApiApp1
+        {
+            Name                          = 'AppGroup1 - Web API'
+            ApplicationGroupIdentifier    = 'AppGroup1'
+            Identifier                    = 'e7bfb303-c5f6-4028-a360-b6293d41338c'
+            Description                   = 'App1 Web Api'
+            AccessControlPolicyName       = 'Permit everyone'
+            AlwaysRequireAuthentication   = $false
+            AllowedClientTypes            = 'Public', 'Confidential'
+            IssueOAuthRefreshTokensTo     = 'AllDevices'
+            NotBeforeSkew                 = 0
+            RefreshTokenProtectionEnabled = $true
+            RequestMFAFromClaimsProviders = $false
+            TokenLifetime                 = 0
+            IssuanceTransformRules        = @(
+                MSFT_AdfsIssuanceTransformRule
+                {
+                    TemplateName       = 'EmitGroupClaims'
+                    Name               = 'App1 User Role Claim'
+                    GroupName          = 'App1 Users'
+                    OutgoingClaimType  = 'http://schemas.microsoft.com/ws/2008/06/identity/claims/role'
+                    OutgoingClaimValue = 'User'
+                }
+            )
+        }
+    }
+}
+```
+
+### Example 4
+
+This configuration will add a Web API application role to an application in Active Directory Federation
+Services (AD FS).
+
+```powershell
+Configuration AdfsWebApiApplication_CustomClaims_IssuanceTransformRules_Config
+{
+    param()
+
+    Import-DscResource -ModuleName AdfsDsc
+
+    Node localhost
+    {
+        AdfsWebApiApplication WebApiApp1
+        {
+            Name                          = 'AppGroup1 - Web API'
+            ApplicationGroupIdentifier    = 'AppGroup1'
+            Identifier                    = 'e7bfb303-c5f6-4028-a360-b6293d41338c'
+            Description                   = 'App1 Web Api'
+            AccessControlPolicyName       = 'Permit everyone'
+            AlwaysRequireAuthentication   = $false
+            AllowedClientTypes            = 'Public', 'Confidential'
+            IssueOAuthRefreshTokensTo     = 'AllDevices'
+            NotBeforeSkew                 = 0
+            RefreshTokenProtectionEnabled = $true
+            RequestMFAFromClaimsProviders = $false
+            TokenLifetime                 = 0
+            IssuanceTransformRules        = @(
+                MSFT_AdfsIssuanceTransformRule
+                {
+                    TemplateName = 'CustomClaims'
+                    Name         = 'App1 Custom Claim'
+                    CustomRule   = 'TBC'
+                }
+            )
         }
     }
 }
