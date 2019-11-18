@@ -22,7 +22,7 @@
 | **TokenLifetime** | Write - Sint32 | Specifies the token lifetime. ||
 | **AlwaysRequire Authentication** | Write - Boolean | Indicates that this Web API application role always requires authentication, even if it previously authenticated credentials for access. Specify this parameter to require users to always supply credentials to access sensitive resources. ||
 | **AllowedClientTypes** | Write - String[] | Specifies allowed client types. |None, Public, Confidential|
-| **IssueOAuthRefresh TokensTo** | Write - String | Specifies the refresh token issuance device types. |NoDevice, WorkplaceJoinedDevices, AllDevices|
+| **IssueOAuthRefresh TokensTo** | Write - String | Specifies the refresh token issuance device types. |NoDevice, Workplace JoinedDevices, AllDevices|
 | **RefreshToken ProtectionEnabled** | Write - Boolean | Indicates whether refresh token protection is enabled. ||
 | **RequestMFAFromClaims Providers** | Write - Boolean | Indicates that the request MFA from claims providers option is used. ||
 
