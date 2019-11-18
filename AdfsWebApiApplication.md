@@ -14,9 +14,10 @@
 | **Issuance AuthorizationRules** | Write - String | Specifies the issuance authorization rules. ||
 | **Delegation AuthorizationRules** | Write - String | Specifies delegation authorization rules. ||
 | **Impersonation AuthorizationRules** | Write - String | Specifies the impersonation authorization rules. ||
-| **IssuanceTransform Rules** | Write - MSFT_AdfsIssuanceTransformRule | Specifies the issuance transform rules. ||
+| **IssuanceTransform Rules** | Write - MSFT_AdfsIssuance TransformRule | Specifies the issuance transform rules. ||
 | **Additional AuthenticationRules** | Write - String | Specifies additional authentication rules. ||
 | **AccessControlPolicy Name** | Write - String | Specifies the name of an access control policy. ||
+| **AccessControlPolicy Parameters** | Write - MSFT_AdfsAccess ControlPolicy Parameters | Specifies the parameters and their values to pass to the Access Control Policy. ||
 | **NotBeforeSkew** | Write - Sint32 | Specifies the not before skew value. ||
 | **TokenLifetime** | Write - Sint32 | Specifies the token lifetime. ||
 | **AlwaysRequire Authentication** | Write - Boolean | Indicates that this Web API application role always requires authentication, even if it previously authenticated credentials for access. Specify this parameter to require users to always supply credentials to access sensitive resources. ||
@@ -52,18 +53,18 @@ Configuration AdfsWebApiApplication_Config
     {
         AdfsWebApiApplication WebApiApp1
         {
-            Name                                 = 'AppGroup1 - Web API'
-            ApplicationGroupIdentifier           = 'AppGroup1'
-            Identifier                           = 'e7bfb303-c5f6-4028-a360-b6293d41338c'
-            Description                          = 'App1 Web Api'
-            AccessControlPolicyName              = 'Permit everyone'
-            AlwaysRequireAuthentication          = $false
-            AllowedClientTypes                   = 'Public', 'Confidential'
-            IssueOAuthRefreshTokensTo            = 'AllDevices'
-            NotBeforeSkew                        = 0
-            RefreshTokenProtectionEnabled        = $true
-            RequestMFAFromClaimsProviders        = $false
-            TokenLifetime                        = 0
+            Name                          = 'AppGroup1 - Web API'
+            ApplicationGroupIdentifier    = 'AppGroup1'
+            Identifier                    = 'e7bfb303-c5f6-4028-a360-b6293d41338c'
+            Description                   = 'App1 Web Api'
+            AccessControlPolicyName       = 'Permit everyone'
+            AlwaysRequireAuthentication   = $false
+            AllowedClientTypes            = 'Public', 'Confidential'
+            IssueOAuthRefreshTokensTo     = 'AllDevices'
+            NotBeforeSkew                 = 0
+            RefreshTokenProtectionEnabled = $true
+            RequestMFAFromClaimsProviders = $false
+            TokenLifetime                 = 0
         }
     }
 }
@@ -201,6 +202,39 @@ Configuration AdfsWebApiApplication_CustomClaims_IssuanceTransformRules_Config
                     CustomRule   = 'TBC'
                 }
             )
+        }
+    }
+}
+```
+
+### Example 5
+
+This configuration will add a Web API application role with access control policy parameters to an application
+in Active Directory Federation Services (AD FS).
+
+```powershell
+Configuration AdfsWebApiApplication_AccessControlPolicyParameters_Config
+{
+    param()
+
+    Import-DscResource -ModuleName AdfsDsc
+
+    Node localhost
+    {
+        AdfsWebApiApplication WebApiApp1
+        {
+            Name                          = 'AppGroup1 - Web API'
+            ApplicationGroupIdentifier    = 'AppGroup1'
+            Identifier                    = 'e7bfb303-c5f6-4028-a360-b6293d41338c'
+            Description                   = 'App1 Web Api'
+            AccessControlPolicyName       = 'Permit specific group'
+            AccessControlPolicyParameters = MSFT_AdfsAccessControlPolicyParameters
+            {
+                GroupParameter = @(
+                    'CONTOSO\AppGroup1 Users'
+                    'CONTOSO\AppGroup1 Admins'
+                )
+            }
         }
     }
 }
