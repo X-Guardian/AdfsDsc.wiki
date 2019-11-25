@@ -5,6 +5,8 @@
 | Parameter | Properties | Description | Allowed Values |
 | --- | --- | --- | --- |
 | **Name** | Key - String | Specifies the friendly name of this relying party trust. ||
+| **AccessControlPolicy Name** | Write - String | Specifies the name of an access control policy. ||
+| **AccessControlPolicy Parameters** | Write - MSFT_AdfsAccess ControlPolicy Parameters | Specifies the parameters and their values to pass to the Access Control Policy. ||
 | **Additional AuthenticationRules** | Write - String | Specifies the additional authorization rules to require additional authentication based on user, device and location attributes after the completion of the first step of authentication. Note: These rules must only be configured after there is at least one authentication provider enabled for additional authentication. ||
 | **AdditionalWSFed Endpoint** | Write - String[] | Specifies an array of alternate return addresses for the application. This is typically used when the application wants to indicate to AD FS what the return URL should be on successful token generation. AD FS requires that all acceptable URLs are entered as trusted information by the administrator. ||
 | **AutoUpdateEnabled** | Write - Boolean | Indicates whether changes to the federation metadata by the MetadataURL parameter apply automatically to the configuration of the trust relationship. If this parameter has a value of True, partner claims, certificates, and endpoints are updated automatically. ||
@@ -37,6 +39,7 @@
 | **Allowed AuthenticationClass References** | Write - String[] | Specifies an array of allow authentication class references. ||
 | **IssueOAuthRefresh TokensTo** | Write - String | Specifies the refresh token issuance device types. |NoDevice, WorkplaceJoined Devices, AllDevices|
 | **RefreshToken ProtectionEnabled** | Write - Boolean | Indicates whether refresh token protection is enabled. ||
+| **SamlEndpoint** | Write - MSFT_AdfsSaml Endpoint | Specifies an array of Security Assertion Markup Language (SAML) protocol endpoints for this relying party. ||
 | **Ensure** | Write - String | Specifies whether to remove or add the relying party trust. |Present, Absent|
 
 ## Description
@@ -69,7 +72,8 @@ Configuration AdfsRelyingPartyTrust_Metadata_Config
 
 ### Example 2
 
-This configuration will ...
+This configuration will add a relying party trust with an LDAP Claims issuance transform rule in Active
+Directory Federation Services (AD FS).
 
 ```powershell
 Configuration AdfsRelyingPartyTrust_LdapClaims_IssuanceTransformRules_Config
@@ -81,13 +85,13 @@ Configuration AdfsRelyingPartyTrust_LdapClaims_IssuanceTransformRules_Config
     {
         AdfsRelyingPartyTrust WebApp1
         {
-            Name                       = 'WebApp1'
-            Enabled                    = $true
-            Notes                      = 'This is a trust for https://webapp1.fabrikam.com'
-            WSFedEndpoint              = 'https://webapp1.fabrikam.com'
-            Identifier                 = 'https://webapp1.fabrikam.com'
-            IssuanceAuthorizationRules = $node.IssuanceAuthorizationRules
-            IssuanceTransformRules        = @(
+            Name                    = 'WebApp1'
+            Enabled                 = $true
+            Notes                   = 'This is a trust for https://webapp1.fabrikam.com'
+            WSFedEndpoint           = 'https://webapp1.fabrikam.com'
+            Identifier              = 'https://webapp1.fabrikam.com'
+            AccessControlPolicyName = 'Permit Everyone'
+            IssuanceTransformRules  = @(
                 MSFT_AdfsIssuanceTransformRule
                 {
                     TemplateName   = 'LdapClaims'
@@ -110,23 +114,12 @@ Configuration AdfsRelyingPartyTrust_LdapClaims_IssuanceTransformRules_Config
         }
     }
 }
-
-$ConfigurationData = @{
-    AllNodes = @(
-        @{
-            NodeName = 'localhost'
-            IssuanceAuthorizationRules = @'
-@RuleTemplate = "AllowAllAuthzRule"
- => issue(Type = "http://schemas.microsoft.com/authorization/claims/permit", Value = "true");
-'@
-        }
-    )
-}
 ```
 
 ### Example 3
 
-This configuration will ...
+This configuration will add a relying party trust with a Group Claims issuance transform rule in Active
+Directory Federation Services (AD FS).
 
 ```powershell
 Configuration AdfsRelyingPartyTrust_EmitGroupClaims_IssuanceTransformRules_Config
@@ -138,13 +131,13 @@ Configuration AdfsRelyingPartyTrust_EmitGroupClaims_IssuanceTransformRules_Confi
     {
         AdfsRelyingPartyTrust WebApp1
         {
-            Name                       = 'WebApp1'
-            Enabled                    = $true
-            Notes                      = 'This is a trust for https://webapp1.fabrikam.com'
-            WSFedEndpoint              = 'https://webapp1.fabrikam.com'
-            Identifier                 = 'https://webapp1.fabrikam.com'
-            IssuanceAuthorizationRules = $node.IssuanceAuthorizationRules
-            IssuanceTransformRules        = @(
+            Name                    = 'WebApp1'
+            Enabled                 = $true
+            Notes                   = 'This is a trust for https://webapp1.fabrikam.com'
+            WSFedEndpoint           = 'https://webapp1.fabrikam.com'
+            Identifier              = 'https://webapp1.fabrikam.com'
+            AccessControlPolicyName = 'Permit Everyone'
+            IssuanceTransformRules  = @(
                 MSFT_AdfsIssuanceTransformRule
                 {
                     TemplateName       = 'EmitGroupClaims'
@@ -157,23 +150,12 @@ Configuration AdfsRelyingPartyTrust_EmitGroupClaims_IssuanceTransformRules_Confi
         }
     }
 }
-
-$ConfigurationData = @{
-    AllNodes = @(
-        @{
-            NodeName = 'localhost'
-            IssuanceAuthorizationRules = @'
-@RuleTemplate = "AllowAllAuthzRule"
- => issue(Type = "http://schemas.microsoft.com/authorization/claims/permit", Value = "true");
-'@
-        }
-    )
-}
 ```
 
 ### Example 4
 
-This configuration will ...
+This configuration will add a relying party trust with a custom claims issuance transform rule in Active
+Directory Federation Services (AD FS).
 
 ```powershell
 Configuration AdfsRelyingPartyTrust_CustomClaims_IssuanceTransformRules_Config
@@ -185,13 +167,13 @@ Configuration AdfsRelyingPartyTrust_CustomClaims_IssuanceTransformRules_Config
     {
         AdfsRelyingPartyTrust WebApp1
         {
-            Name                       = 'WebApp1'
-            Enabled                    = $true
-            Notes                      = 'This is a trust for https://webapp1.fabrikam.com'
-            WSFedEndpoint              = 'https://webapp1.fabrikam.com'
-            Identifier                 = 'https://webapp1.fabrikam.com'
-            IssuanceAuthorizationRules = $node.IssuanceAuthorizationRules
-            IssuanceTransformRules        = @(
+            Name                    = 'WebApp1'
+            Enabled                 = $true
+            Notes                   = 'This is a trust for https://webapp1.fabrikam.com'
+            WSFedEndpoint           = 'https://webapp1.fabrikam.com'
+            Identifier              = 'https://webapp1.fabrikam.com'
+            AccessControlPolicyName = 'Permit Everyone'
+            IssuanceTransformRules  = @(
                 MSFT_AdfsIssuanceTransformRule
                 {
                     TemplateName = 'CustomClaims'
@@ -202,17 +184,75 @@ Configuration AdfsRelyingPartyTrust_CustomClaims_IssuanceTransformRules_Config
         }
     }
 }
+```
 
-$ConfigurationData = @{
-    AllNodes = @(
-        @{
-            NodeName = 'localhost'
-            IssuanceAuthorizationRules = @'
-@RuleTemplate = "AllowAllAuthzRule"
- => issue(Type = "http://schemas.microsoft.com/authorization/claims/permit", Value = "true");
-'@
+### Example 5
+
+This configuration will add a relying party trust with access control policy parameters in Active Directory
+Federation Services (AD FS).
+
+```powershell
+Configuration AdfsRelyingPartyTrust_AccessControlPolicyParameters_Config
+{
+    param()
+
+    Import-DscResource -ModuleName AdfsDsc
+
+    Node localhost
+    {
+        AdfsRelyingPartyTrust WebApp1
+        {
+            Name                          = 'WebApp1'
+            Enabled                       = $true
+            Notes                         = 'This is a trust for https://webapp1.fabrikam.com'
+            WSFedEndpoint                 = 'https://webapp1.fabrikam.com'
+            Identifier                    = 'https://webapp1.fabrikam.com'
+            AccessControlPolicyName       = 'Permit specific group'
+            AccessControlPolicyParameters = MSFT_AdfsAccessControlPolicyParameters
+            {
+                GroupParameter = @(
+                    'CONTOSO\AppGroup1 Users'
+                    'CONTOSO\AppGroup1 Admins'
+                )
+            }
         }
-    )
+    }
+}
+```
+
+### Example 6
+
+This configuration will add a relying party trust with a SAML Endpoint in Active Directory Federation
+Services (AD FS).
+
+```powershell
+Configuration AdfsRelyingPartyTrust_SamlEndpoint_Config
+{
+    param()
+
+    Import-DscResource -ModuleName AdfsDsc
+
+    Node localhost
+    {
+        AdfsRelyingPartyTrust WebApp1
+        {
+            Name                          = 'WebApp1'
+            Enabled                       = $true
+            Notes                         = 'This is a trust for https://webapp1.fabrikam.com'
+            Identifier                    = 'https://webapp1.fabrikam.com'
+            AccessControlPolicyName       = 'Permit everyone'
+            SamlEndpoint = @(
+                MSFT_AdfsSamlEndpoint
+                {
+                    Binding     = 'POST'
+                    Index       = 0
+                    IsDefault   = $false
+                    Protocol    = 'SAMLAssertionConsumer'
+                    Uri         = 'https://webapp1.fabrikam.com'
+                }
+            )
+        }
+    }
 }
 ```
 

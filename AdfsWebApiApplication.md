@@ -72,8 +72,8 @@ Configuration AdfsWebApiApplication_Config
 
 ### Example 2
 
-This configuration will add a Web API application role to an application in Active Directory Federation
-Services (AD FS).
+This configuration will add a Web API application role with an LDAP Claims issuance transform rule to an
+application group in Active Directory Federation Services (AD FS).
 
 ```powershell
 Configuration AdfsWebApiApplication_LdapClaims_IssuanceTransformRules_Config
@@ -125,8 +125,8 @@ Configuration AdfsWebApiApplication_LdapClaims_IssuanceTransformRules_Config
 
 ### Example 3
 
-This configuration will add a Web API application role to an application in Active Directory Federation
-Services (AD FS).
+This configuration will add a Web API application role with a Group Claims issuance transform rule to an
+application group in Active Directory Federation Services (AD FS).
 
 ```powershell
 Configuration AdfsWebApiApplication_EmitGroupClaims_IssuanceTransformRules_Config
@@ -168,8 +168,8 @@ Configuration AdfsWebApiApplication_EmitGroupClaims_IssuanceTransformRules_Confi
 
 ### Example 4
 
-This configuration will add a Web API application role to an application in Active Directory Federation
-Services (AD FS).
+This configuration will add a Web API application role with a custom claims issuance transform rule to an
+application group in Active Directory Federation Services (AD FS).
 
 ```powershell
 Configuration AdfsWebApiApplication_CustomClaims_IssuanceTransformRules_Config
@@ -210,7 +210,7 @@ Configuration AdfsWebApiApplication_CustomClaims_IssuanceTransformRules_Config
 ### Example 5
 
 This configuration will add a Web API application role with access control policy parameters to an application
-in Active Directory Federation Services (AD FS).
+group in Active Directory Federation Services (AD FS).
 
 ```powershell
 Configuration AdfsWebApiApplication_AccessControlPolicyParameters_Config
