@@ -10,8 +10,9 @@
 | **FederationService DisplayName** | Write - String | Specifies the display name of the Federation Service. ||
 | **GroupServiceAccount Identifier** | Write - String | Specifies the Group Managed Service Account under which the Active Directory Federation Services (AD FS) service runs. ||
 | **Overwrite Configuration** | Write - Boolean | This parameter must be used to remove an existing Active Directory Federation Services (AD FS) configuration database and overwrite it with a new database. ||
-| **ServiceAccount Credential** | Write - PSCredential | Specifies the Active Directory account under which the AD FS service runs in the form: <domain name>\\<user name>. ||
+| **ServiceAccount Credential** | Write - PSCredential | Specifies the Active Directory account under which the AD FS service runs in the form: `<domain name>\<user name>`. ||
 | **SQLConnectionString** | Write - String | Specifies the SQL Server database that will store the AD FS configuration settings. If not specified, the AD FS installer uses the Windows Internal Database to store configuration settings. ||
+| **AdminConfiguration** | Write - KeyValuePair | Specifies the Admin Configuration. ||
 | **Ensure** | Read - String | The state of the ADFS Farm. ||
 
 ## Description
@@ -123,7 +124,7 @@ Configuration AdfsFarm_gMSA-WID_Config
 ### Example 3
 
 This configuration will create the first node in an Active Directory Federation Services (AD FS) server farm
-using using a Microsoft SQL Server database on a remote computer named sql01.contoso.com using Windows
+using a Microsoft SQL Server database on a remote computer named sql01.contoso.com using Windows
 Authentication.
 
 The certificate with the specified thumbprint will be used as the SSL certificate and the service
@@ -144,6 +145,7 @@ Configuration AdfsFarm_gMSA-SQL-Integrated_Config
         $DomainAdminCredential
     )
 
+    Import-DscResource -ModuleName PSDesiredStateConfiguration
     Import-DscResource -ModuleName AdfsDsc
 
     Node localhost
@@ -169,7 +171,7 @@ Configuration AdfsFarm_gMSA-SQL-Integrated_Config
 ### Example 4
 
 This configuration will create the first node in an Active Directory Federation Services (AD FS) server farm
-using using a Microsoft SQL Server database on a remote computer named SQLHost.
+using a Microsoft SQL Server database on a remote computer named sql01.contoso.com using SQL Authentication.
 
 The certificate with the specified thumbprint will be used as the SSL certificate and the service
 communications certificate. Automatically generated, self-signed certificates will be used for the token
@@ -205,7 +207,7 @@ Configuration AdfsFarm_gMSA-SQL_Config
             FederationServiceDisplayName  = 'Contoso ADFS Service'
             CertificateThumbprint         = '8169c52b4ec6e77eb2ae17f028fe5da4e35c0bed'
             GroupServiceAccountIdentifier = 'contoso\adfsgmsa$'
-            SQLConnectionString           = 'Data Source=SQLHost;Integrated Security=True'
+            SQLConnectionString           = "Data Source=sql01.contoso.com;User ID=$SqlUserName;Password=$SqlPassword"
             Credential                    = $DomainAdminCredential
         }
     }
@@ -215,8 +217,7 @@ Configuration AdfsFarm_gMSA-SQL_Config
 ### Example 5
 
 This configuration will create the first node in an Active Directory Federation Services (AD FS) server farm
-using using a Microsoft SQL Server database on a remote computer named sql01.contoso.com using SQL
-Authentication.
+using a Microsoft SQL Server database on a remote computer named sql01.contoso.com using Windows Authentication.
 
 The certificate with the specified thumbprint will be used as the SSL certificate and the service
 communications certificate. Automatically generated, self-signed certificates will be used for the token
@@ -225,21 +226,23 @@ signing and token decryption certificates.
 The group Managed Service Account specified in the GroupServiceAccountIdentifier parameter will be used for the
 service account.
 
+The AdminConfiguration parameter will be used to pass the CN of a pre-configured ADFS Active Directory
+configuration object, removing the requirement of needing Domain Admin credentials for the ADFS Farm install.
+See https://docs.microsoft.com/en-us/windows-server/identity/ad-fs/deployment/install-ad-fs-delegated-admin for
+further details.
+
 ```powershell
-Configuration AdfsFarm_gMSA-SQL_Config
+Configuration AdfsFarm_gMSA_SQL_Integrated_Delegated_Admin_Config
 {
     Param
     (
         [Parameter(Mandatory = $true)]
         [ValidateNotNullOrEmpty()]
         [System.Management.Automation.PSCredential]
-        $DomainAdminCredential,
-        [Parameter(Mandatory = $true)]
-        [ValidateNotNullOrEmpty()]
-        [System.Management.Automation.PSCredential]
-        $SqlCredential
+        $LocalAdminCredential
     )
 
+    Import-DscResource -ModuleName PSDesiredStateConfiguration
     Import-DscResource -ModuleName AdfsDsc
 
     Node localhost
@@ -249,19 +252,20 @@ Configuration AdfsFarm_gMSA-SQL_Config
             Name = 'ADFS-Federation'
         }
 
-        $SqlUserName = $SqlCredential.UserName
-        $SqlPassword = $SqlCredential.GetNetworkCredential().Password
-
         AdfsFarm Contoso
         {
             FederationServiceName         = 'fs.corp.contoso.com'
             FederationServiceDisplayName  = 'Contoso ADFS Service'
             CertificateThumbprint         = '8169c52b4ec6e77eb2ae17f028fe5da4e35c0bed'
             GroupServiceAccountIdentifier = 'contoso\adfsgmsa$'
-            SQLConnectionString           = "Data Source=sql01.contoso.com;User ID=$SqlUserName;Password=$SqlPassword"
-            Credential                    = $DomainAdminCredential
+            SQLConnectionString           = 'Data Source=sql01.contoso.com;Integrated Security=True'
+            Credential                    = $LocalAdminCredential
+            AdminConfiguration            = @(
+                @{
+                    DKMContainerDn = 'CN=9530440c-bc84-4fe6-a3f9-8d60162a7bcf,CN=ADFS,CN=Microsoft,CN=Program Data,DC=contoso,DC=com'
+                }
+            )
         }
     }
 }
 ```
-
