@@ -1,14 +1,14 @@
-﻿# AdfsApplicationPermission
+# AdfsApplicationPermission
 
 ## Parameters
 
-| Parameter | Properties | Description | Allowed Values |
-| --- | --- | --- | --- |
-| **ClientRoleIdentifier** | Key - String | Specifies a client role identifier. ||
-| **ServerRoleIdentifier** | Key - String | Specifies a server role identifier. ||
-| **ScopeNames** | Write - String[] | Specifies an array of scope names. ||
-| **Description** | Write - String | Specifies a description for the Application Permission. ||
-| **Ensure** | Write - String | Specifies whether the Application Permission should be present or absent. Default value is 'Present'. |Present, Absent|
+| Parameter | Attribute | DataType | Description | Allowed Values |
+| --- | --- | --- | --- | --- |
+| **ClientRoleIdentifier** | Key | String | Specifies a client role identifier. | |
+| **ServerRoleIdentifier** | Key | String | Specifies a server role identifier. | |
+| **ScopeNames** | Write | StringArray[] | Specifies an array of scope names. | |
+| **Description** | Write | String | Specifies a description for the Application Permission. | |
+| **Ensure** | Write | String | Specifies whether the Application Permission should be present or absent. Default value is 'Present'. | `Present`, `Absent` |
 
 ## Description
 

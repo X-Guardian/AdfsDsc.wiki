@@ -1,11 +1,11 @@
-﻿# AdfsCertificate
+# AdfsCertificate
 
 ## Parameters
 
-| Parameter | Properties | Description | Allowed Values |
-| --- | --- | --- | --- |
-| **CertificateType** | Key - String | Specifies the certificate type (that is, how the Federation Service uses the certificate). |Service-Communications, Token-Decrypting, Token-Signing|
-| **Thumbprint** | Required - String | Specifies the thumbprint of the certificate to use. ||
+| Parameter | Attribute | DataType | Description | Allowed Values |
+| --- | --- | --- | --- | --- |
+| **CertificateType** | Key | String | Specifies the certificate type (that is, how the Federation Service uses the certificate). | `Service-Communications`, `Token-Decrypting`, `Token-Signing` |
+| **Thumbprint** | Required | String | Specifies the thumbprint of the certificate to use. | |
 
 ## Description
 

@@ -1,16 +1,16 @@
-﻿# AdfsNativeClientApplication
+# AdfsNativeClientApplication
 
 ## Parameters
 
-| Parameter | Properties | Description | Allowed Values |
-| --- | --- | --- | --- |
-| **Name** | Key - String | Specifies the name for the native client application. ||
-| **Identifier** | Required - String | Specifies the identifier for the native client application. ||
-| **ApplicationGroup Identifier** | Required - String | Specifies the ID of an application group. ||
-| **RedirectUri** | Write - String[] | Specifies an array of redirection URIs for the OAuth 2.0 client to register with AD FS. The redirection URI is specified by the OAuth 2.0 client when it requests authorization to access a resource in ADFS. ||
-| **Description** | Write - String | Specifies a description for the native client application. ||
-| **LogoutUri** | Write - String | Specifies the logout URI for the OAuth 2.0 client to register with the AD FS. When AD FS initiates a logout it redirects the client's user-agent to this URI by rendering this URI in an iframe. The value of this parameter must be an absolute URI, may include a query component, and must not include a fragment component. ||
-| **Ensure** | Write - String | Specifies whether the ADFS native client application should be present or absent. Default value is 'Present'. |Present, Absent|
+| Parameter | Attribute | DataType | Description | Allowed Values |
+| --- | --- | --- | --- | --- |
+| **Name** | Key | String | Specifies the name for the native client application. | |
+| **Identifier** | Required | String | Specifies the identifier for the native client application. | |
+| **ApplicationGroup Identifier** | Required | String | Specifies the ID of an application group. | |
+| **RedirectUri** | Write | StringArray[] | Specifies an array of redirection URIs for the OAuth 2.0 client to register with AD FS. The redirection URI is specified by the OAuth 2.0 client when it requests authorization to access a resource in ADFS. | |
+| **Description** | Write | String | Specifies a description for the native client application. | |
+| **LogoutUri** | Write | String | Specifies the logout URI for the OAuth 2.0 client to register with the AD FS. When AD FS initiates a logout it redirects the client's user-agent to this URI by rendering this URI in an iframe. The value of this parameter must be an absolute URI, may include a query component, and must not include a fragment component. | |
+| **Ensure** | Write | String | Specifies whether the ADFS native client application should be present or absent. Default value is 'Present'. | `Present`, `Absent` |
 
 ## Description
 

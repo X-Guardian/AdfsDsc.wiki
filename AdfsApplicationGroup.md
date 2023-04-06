@@ -1,12 +1,12 @@
-﻿# AdfsApplicationGroup
+# AdfsApplicationGroup
 
 ## Parameters
 
-| Parameter | Properties | Description | Allowed Values |
-| --- | --- | --- | --- |
-| **Name** | Key - String | Specifies a name for the application group. ||
-| **Description** | Write - String | Specifies a description for the application group. ||
-| **Ensure** | Write - String | Specifies whether the Application Group should be present or absent. Default value is 'Present'. |Present, Absent|
+| Parameter | Attribute | DataType | Description | Allowed Values |
+| --- | --- | --- | --- | --- |
+| **Name** | Key | String | Specifies a name for the application group. | |
+| **Description** | Write | String | Specifies a description for the application group. | |
+| **Ensure** | Write | String | Specifies whether the Application Group should be present or absent. Default value is 'Present'. | `Present`, `Absent` |
 
 ## Description
 

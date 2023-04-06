@@ -1,12 +1,12 @@
-﻿# AdfsSslCertificate
+# AdfsSslCertificate
 
 ## Parameters
 
-| Parameter | Properties | Description | Allowed Values |
-| --- | --- | --- | --- |
-| **CertificateType** | Key - String | Specifies the certificate type, must be 'Https-Binding'. |Https-Binding|
-| **Thumbprint** | Required - String | Specifies the thumbprint of the certificate to use. ||
-| **RemoteCredential** | Write - PSCredential | Specifies the credential to use to connect to WinRM on all the members of the ADFS farm. ||
+| Parameter | Attribute | DataType | Description | Allowed Values |
+| --- | --- | --- | --- | --- |
+| **CertificateType** | Key | String | Specifies the certificate type, must be 'Https-Binding'. | `Https-Binding` |
+| **Thumbprint** | Required | String | Specifies the thumbprint of the certificate to use. | |
+| **RemoteCredential** | Write | PSCredential | Specifies the credential to use to connect to WinRM on all the members of the ADFS farm. | |
 
 ## Description
 

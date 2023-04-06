@@ -1,13 +1,13 @@
-﻿# AdfsOrganization
+# AdfsOrganization
 
 ## Parameters
 
-| Parameter | Properties | Description | Allowed Values |
-| --- | --- | --- | --- |
-| **FederationService Name** | Key - String | Specifies the name of the Federation Service. ||
-| **Name** | Required - String | Specifies the name of the organization. ||
-| **DisplayName** | Required - String | Specifies the display name of the organization. ||
-| **OrganizationUrl** | Required - String | Specifies the URL of the organization. ||
+| Parameter | Attribute | DataType | Description | Allowed Values |
+| --- | --- | --- | --- | --- |
+| **FederationService Name** | Key | String | Specifies the name of the Federation Service. | |
+| **Name** | Required | String | Specifies the name of the organization. | |
+| **DisplayName** | Required | String | Specifies the display name of the organization. | |
+| **OrganizationUrl** | Required | String | Specifies the URL of the organization. | |
 
 ## Description
 
@@ -33,7 +33,7 @@ Configuration AdfsOrganization_Config
             FederationServiceName = 'sts.contoso.com'
             DisplayName           = 'Contoso Inc.'
             Name                  = 'Contoso'
-            OrganizationUrl       = 'https://www.contoso.com'
+            OrganizationUrl       = 'https://www.contoso.com/'
         }
     }
 }
