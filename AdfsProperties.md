@@ -7,7 +7,7 @@
 | **FederationService Name** | Key | String | Specifies the DNS name of the federation service. | |
 | **AdditionalErrorPage Info** | Write | String | Specifies the level of additional information that is displayed on ADFS error pages. This property is only supported in Windows Server 2019 and above. | `Private`, `Detailed`, `None` |
 | **Authentication ContextOrder** | Write | StringArray[] | Specifies an array of authentication contexts, in order of relative strength. Specify each authentication context as a URI. | |
-| **Acceptable Identifiers** | Write | StringArray[] | Specifies an array of identifiers that are acceptable names for the Federation Service when it checks the audience for claims that it receives from another claims provider. | |
+| **AcceptableIdentifiers** | Write | StringArray[] | Specifies an array of identifiers that are acceptable names for the Federation Service when it checks the audience for claims that it receives from another claims provider. | |
 | **ArtifactDbConnection** | Write | String | Specifies the connection string to use for the database that maintains the artifacts that the artifact resolution service uses. | |
 | **AuditLevel** | Write | StringArray[] | Specifies an array of audit levels. | `None`, `Basic`, `Verbose` |
 | **AutoCertificate Rollover** | Write | Boolean | Indicates whether the system manages certificates for the administrator and generates new certificates before the expiration date of current certificates. | |

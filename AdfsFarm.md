@@ -6,7 +6,7 @@
 | --- | --- | --- | --- | --- |
 | **FederationService Name** | Key | String | Specifies the DNS name of the federation service. This value must match the subject name of the specified certificate. | |
 | **Credential** | Required | PSCredential | Specifies a PSCredential object that must have domain administrator privileges. | |
-| **Certificate Thumbprint** | Write | String | Specifies the thumbprint of the certificate to use for HTTPS bindings and service communication for ADFS. This value should match the thumbprint of a valid certificate in the Local Computer certificate store. | |
+| **CertificateThumbprint** | Write | String | Specifies the thumbprint of the certificate to use for HTTPS bindings and service communication for ADFS. This value should match the thumbprint of a valid certificate in the Local Computer certificate store. | |
 | **FederationService DisplayName** | Write | String | Specifies the display name of the Federation Service. | |
 | **GroupServiceAccount Identifier** | Write | String | Specifies the Group Managed Service Account under which the Active Directory Federation Services (AD FS) service runs. | |
 | **Overwrite Configuration** | Write | Boolean | This parameter must be used to remove an existing Active Directory Federation Services (AD FS) configuration database and overwrite it with a new database. | |
@@ -14,7 +14,7 @@
 | **SQLConnectionString** | Write | String | Specifies the SQL Server database that will store the AD FS configuration settings. If not specified, the AD FS installer uses the Windows Internal Database to store configuration settings. | |
 | **AdminConfiguration** | Write | MSFT_KeyValuePair[] | Specifies the Admin Configuration | |
 | **Ensure** | Read | String | The state of the ADFS Farm. | |
-| **Certificate DnsName** | Write | String | Specifies the DNS name of the certificate to use for HTTPS bindings and service communication for ADFS. This value should match the DNS name of a valid certificate in the Local Computer certificate store. | |
+| **CertificateDnsName** | Write | String | Specifies the DNS name of the certificate to use for HTTPS bindings and service communication for ADFS. This value should match the DNS name of a valid certificate in the Local Computer certificate store. | |
 | **SigningCertificate DnsName** | Write | String | Specifies the DNS name of the signing certificate for ADFS. This value should match the DNS name of a valid certificate in the Local Computer certificate store. | |
 | **DecryptionCertificate DnsName** | Write | String | Specifies the DNS name of the decryption certificate for ADFS. This value should match the DNS name of a valid certificate in the Local Computer certificate store. | |
 

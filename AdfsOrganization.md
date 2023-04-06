@@ -4,7 +4,7 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **FederationService Name** | Key | String | Specifies the name of the Federation Service. | |
+| **FederationServiceName** | Key | String | Specifies the name of the Federation Service. | |
 | **Name** | Required | String | Specifies the name of the organization. | |
 | **DisplayName** | Required | String | Specifies the display name of the organization. | |
 | **OrganizationUrl** | Required | String | Specifies the URL of the organization. | |
