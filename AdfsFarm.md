@@ -1,19 +1,22 @@
-﻿# AdfsFarm
+# AdfsFarm
 
 ## Parameters
 
-| Parameter | Properties | Description | Allowed Values |
-| --- | --- | --- | --- |
-| **FederationService Name** | Key - String | Specifies the DNS name of the federation service. This value must match the subject name of the specified certificate. ||
-| **Certificate Thumbprint** | Required - String | Specifies the thumbprint of the certificate to use for HTTPS bindings and service communication for ADFS. This value should match the thumbprint of a valid certificate in the Local Computer certificate store. ||
-| **Credential** | Required - PSCredential | Specifies a PSCredential object that must have domain administrator privileges. ||
-| **FederationService DisplayName** | Write - String | Specifies the display name of the Federation Service. ||
-| **GroupServiceAccount Identifier** | Write - String | Specifies the Group Managed Service Account under which the Active Directory Federation Services (AD FS) service runs. ||
-| **Overwrite Configuration** | Write - Boolean | This parameter must be used to remove an existing Active Directory Federation Services (AD FS) configuration database and overwrite it with a new database. ||
-| **ServiceAccount Credential** | Write - PSCredential | Specifies the Active Directory account under which the AD FS service runs in the form: `<domain name>\<user name>`. ||
-| **SQLConnectionString** | Write - String | Specifies the SQL Server database that will store the AD FS configuration settings. If not specified, the AD FS installer uses the Windows Internal Database to store configuration settings. ||
-| **AdminConfiguration** | Write - KeyValuePair | Specifies the Admin Configuration. ||
-| **Ensure** | Read - String | The state of the ADFS Farm. ||
+| Parameter | Attribute | DataType | Description | Allowed Values |
+| --- | --- | --- | --- | --- |
+| **FederationService Name** | Key | String | Specifies the DNS name of the federation service. This value must match the subject name of the specified certificate. | |
+| **Credential** | Required | PSCredential | Specifies a PSCredential object that must have domain administrator privileges. | |
+| **Certificate Thumbprint** | Write | String | Specifies the thumbprint of the certificate to use for HTTPS bindings and service communication for ADFS. This value should match the thumbprint of a valid certificate in the Local Computer certificate store. | |
+| **FederationService DisplayName** | Write | String | Specifies the display name of the Federation Service. | |
+| **GroupServiceAccount Identifier** | Write | String | Specifies the Group Managed Service Account under which the Active Directory Federation Services (AD FS) service runs. | |
+| **Overwrite Configuration** | Write | Boolean | This parameter must be used to remove an existing Active Directory Federation Services (AD FS) configuration database and overwrite it with a new database. | |
+| **ServiceAccount Credential** | Write | PSCredential | Specifies the Active Directory account under which the AD FS service runs in the form: <domain name>\<user name>. | |
+| **SQLConnectionString** | Write | String | Specifies the SQL Server database that will store the AD FS configuration settings. If not specified, the AD FS installer uses the Windows Internal Database to store configuration settings. | |
+| **AdminConfiguration** | Write | MSFT_KeyValuePair[] | Specifies the Admin Configuration | |
+| **Ensure** | Read | String | The state of the ADFS Farm. | |
+| **Certificate DnsName** | Write | String | Specifies the DNS name of the certificate to use for HTTPS bindings and service communication for ADFS. This value should match the DNS name of a valid certificate in the Local Computer certificate store. | |
+| **SigningCertificate DnsName** | Write | String | Specifies the DNS name of the signing certificate for ADFS. This value should match the DNS name of a valid certificate in the Local Computer certificate store. | |
+| **DecryptionCertificate DnsName** | Write | String | Specifies the DNS name of the decryption certificate for ADFS. This value should match the DNS name of a valid certificate in the Local Computer certificate store. | |
 
 ## Description
 
@@ -39,7 +42,7 @@ The standard user account specified in the ServiceAccountCredential parameter wi
 account.
 
 ```powershell
-Configuration AdfsFarm_ServiceAccount-WID_Config
+Configuration AdfsFarm_ServiceAccount_WID_Config
 {
     Param
     (
@@ -89,7 +92,7 @@ The group Managed Service Account specified in the GroupServiceAccountIdentifier
 service account.
 
 ```powershell
-Configuration AdfsFarm_gMSA-WID_Config
+Configuration AdfsFarm_gMSA_WID_Config
 {
     Param
     (
@@ -124,8 +127,7 @@ Configuration AdfsFarm_gMSA-WID_Config
 ### Example 3
 
 This configuration will create the first node in an Active Directory Federation Services (AD FS) server farm
-using a Microsoft SQL Server database on a remote computer named sql01.contoso.com using Windows
-Authentication.
+using a Microsoft SQL Server database on a remote computer named sql01.contoso.com using Windows Authentication.
 
 The certificate with the specified thumbprint will be used as the SSL certificate and the service
 communications certificate. Automatically generated, self-signed certificates will be used for the token
@@ -135,7 +137,7 @@ The group Managed Service Account specified in the GroupServiceAccountIdentifier
 service account.
 
 ```powershell
-Configuration AdfsFarm_gMSA-SQL-Integrated_Config
+Configuration AdfsFarm_gMSA_SQL_Integrated_Config
 {
     Param
     (
@@ -181,14 +183,18 @@ The group Managed Service Account specified in the GroupServiceAccountIdentifier
 service account.
 
 ```powershell
-Configuration AdfsFarm_gMSA-SQL_Config
+Configuration AdfsFarm_gMSA_SQL_Config
 {
     Param
     (
         [Parameter(Mandatory = $true)]
         [ValidateNotNullOrEmpty()]
         [System.Management.Automation.PSCredential]
-        $DomainAdminCredential
+        $DomainAdminCredential,
+        [Parameter(Mandatory = $true)]
+        [ValidateNotNullOrEmpty()]
+        [System.Management.Automation.PSCredential]
+        $SqlCredential
     )
 
     Import-DscResource -ModuleName PSDesiredStateConfiguration
@@ -200,6 +206,9 @@ Configuration AdfsFarm_gMSA-SQL_Config
         {
             Name = 'ADFS-Federation'
         }
+
+        $SqlUserName = $SqlCredential.UserName
+        $SqlPassword = $SqlCredential.GetNetworkCredential().Password
 
         AdfsFarm Contoso
         {
@@ -269,3 +278,52 @@ Configuration AdfsFarm_gMSA_SQL_Integrated_Delegated_Admin_Config
     }
 }
 ```
+
+### Example 6
+
+This configuration will create the first node in an Active Directory Federation Services (AD FS) server farm
+using the Windows Internal Database (WID) on the local server computer.
+
+The certificate with the specified Certificate DNS name will be used as the SSL certificate and the service
+communications certificate. The certificate with the specified signing certificate DNS name will be used as
+the signing certificate and the certificate with the specified decryption certificate DNS name will be used
+for the decryption certificate.
+
+The group Managed Service Account specified in the GroupServiceAccountIdentifier parameter will be used for the
+service account.
+
+```powershell
+Configuration AdfsFarm_gMSA_Custom_Certs
+{
+    Param
+    (
+        [Parameter(Mandatory = $true)]
+        [ValidateNotNullOrEmpty()]
+        [System.Management.Automation.PSCredential]
+        $DomainAdminCredential
+    )
+
+    Import-DscResource -ModuleName PSDesiredStateConfiguration
+    Import-DscResource -ModuleName AdfsDsc
+
+    Node localhost
+    {
+        WindowsFeature InstallAdfs
+        {
+            Name = 'ADFS-Federation'
+        }
+
+        AdfsFarm Contoso
+        {
+            FederationServiceName         = 'fs.corp.contoso.com'
+            FederationServiceDisplayName  = 'Contoso ADFS Service'
+            CertificateDnsName            = 'fs.corp.contoso.com'
+            SigningCertificateDnsName     = 'ADFS Signing - fs.corp.contoso.com'
+            DecryptionCertificateDnsName  = 'ADFS Encryption - fs.corp.contoso.com'
+            GroupServiceAccountIdentifier = 'contoso\adfsgmsa$'
+            Credential                    = $DomainAdminCredential
+        }
+    }
+}
+```
+
