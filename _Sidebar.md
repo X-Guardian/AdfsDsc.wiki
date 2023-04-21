@@ -3,6 +3,7 @@
 - [AdfsApplicationGroup](AdfsApplicationGroup)
 - [AdfsApplicationPermission](AdfsApplicationPermission)
 - [AdfsCertificate](AdfsCertificate)
+- [AdfsClaimDescription](AdfsClaimDescription)
 - [AdfsContactPerson](AdfsContactPerson)
 - [AdfsFarm](AdfsFarm)
 - [AdfsFarmNode](AdfsFarmNode)
