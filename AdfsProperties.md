@@ -74,7 +74,7 @@ Services (AD FS) service.
 
 ### Example 1
 
-This configuration will ...
+This configuration will set the Extranet Lockout properties on the ADFS service.
 
 ```powershell
 Configuration AdfsProperties_Config

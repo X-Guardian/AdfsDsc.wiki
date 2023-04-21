@@ -72,7 +72,7 @@ Services. Web Api Applications are a construct that represents a web API secured
 
 ### Example 1
 
-This configuration will add a Web API application role to an application in Active Directory Federation
+This configuration will add a Web API application to an application group in Active Directory Federation
 Services (AD FS).
 
 ```powershell
@@ -84,6 +84,12 @@ Configuration AdfsWebApiApplication_Config
 
     Node localhost
     {
+        AdfsApplicationGroup AppGroup1
+        {
+            Name        = 'AppGroup1'
+            Description = "This is the AppGroup1 Description"
+        }
+
         AdfsWebApiApplication WebApiApp1
         {
             Name                          = 'AppGroup1 - Web API'
@@ -105,8 +111,8 @@ Configuration AdfsWebApiApplication_Config
 
 ### Example 2
 
-This configuration will add a Web API application role to an application in Active Directory Federation
-Services (AD FS).
+This configuration will add a Web API application with an LDAP Claims issuance transform rule to an
+application group in Active Directory Federation Services (AD FS).
 
 ```powershell
 Configuration AdfsWebApiApplication_LdapClaims_IssuanceTransformRules_Config
@@ -117,6 +123,12 @@ Configuration AdfsWebApiApplication_LdapClaims_IssuanceTransformRules_Config
 
     Node localhost
     {
+        AdfsApplicationGroup AppGroup1
+        {
+            Name        = 'AppGroup1'
+            Description = "This is the AppGroup1 Description"
+        }
+
         AdfsWebApiApplication WebApiApp1
         {
             Name                          = 'AppGroup1 - Web API'
@@ -158,8 +170,8 @@ Configuration AdfsWebApiApplication_LdapClaims_IssuanceTransformRules_Config
 
 ### Example 3
 
-This configuration will add a Web API application role to an application in Active Directory Federation
-Services (AD FS).
+This configuration will add a Web API application with an Emit Group Claims Issuance Transform rule to an
+application group in Active Directory Federation Services (AD FS).
 
 ```powershell
 Configuration AdfsWebApiApplication_EmitGroupClaims_IssuanceTransformRules_Config
@@ -170,6 +182,12 @@ Configuration AdfsWebApiApplication_EmitGroupClaims_IssuanceTransformRules_Confi
 
     Node localhost
     {
+        AdfsApplicationGroup AppGroup1
+        {
+            Name        = 'AppGroup1'
+            Description = "This is the AppGroup1 Description"
+        }
+
         AdfsWebApiApplication WebApiApp1
         {
             Name                          = 'AppGroup1 - Web API'
@@ -201,8 +219,8 @@ Configuration AdfsWebApiApplication_EmitGroupClaims_IssuanceTransformRules_Confi
 
 ### Example 4
 
-This configuration will add a Web API application role to an application in Active Directory Federation
-Services (AD FS).
+This configuration will add a Web API application role with a Custom Claims Issuance Transform rule to an
+application group in Active Directory Federation Services (AD FS).
 
 ```powershell
 Configuration AdfsWebApiApplication_CustomClaims_IssuanceTransformRules_Config
@@ -213,6 +231,12 @@ Configuration AdfsWebApiApplication_CustomClaims_IssuanceTransformRules_Config
 
     Node localhost
     {
+        AdfsApplicationGroup AppGroup1
+        {
+            Name        = 'AppGroup1'
+            Description = "This is the AppGroup1 Description"
+        }
+
         AdfsWebApiApplication WebApiApp1
         {
             Name                          = 'AppGroup1 - Web API'
@@ -232,7 +256,7 @@ Configuration AdfsWebApiApplication_CustomClaims_IssuanceTransformRules_Config
                 {
                     TemplateName = 'CustomClaims'
                     Name         = 'App1 Custom Claim'
-                    CustomRule   = 'TBC'
+                    CustomRule   = 'c:[Type == "http://schemas.microsoft.com/ws/2008/06/identity/claims/windowsaccountname", Issuer == "AD AUTHORITY"] => issue(store = "Active Directory", types = ("http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier"), query = ";givenName;{0}", param = c.Value);'
                 }
             )
         }
@@ -254,6 +278,12 @@ Configuration AdfsWebApiApplication_AccessControlPolicyParameters_Config
 
     Node localhost
     {
+        AdfsApplicationGroup AppGroup1
+        {
+            Name        = 'AppGroup1'
+            Description = "This is the AppGroup1 Description"
+        }
+        
         AdfsWebApiApplication WebApiApp1
         {
             Name                          = 'AppGroup1 - Web API'

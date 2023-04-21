@@ -24,7 +24,7 @@ providers currently allowed as additional providers in the AdditionalAuthenticat
 
 ### Example 1
 
-This configuration will ...
+This configuration will set the global authentication policy for the ADFS service.
 
 ```powershell
 Configuration AdfsGlobalAuthenticationPolicy_Config
