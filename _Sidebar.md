@@ -13,5 +13,6 @@
 - [AdfsOrganization](AdfsOrganization)
 - [AdfsProperties](AdfsProperties)
 - [AdfsRelyingPartyTrust](AdfsRelyingPartyTrust)
+- [AdfsServerApplication](AdfsServerApplication)
 - [AdfsSslCertificate](AdfsSslCertificate)
 - [AdfsWebApiApplication](AdfsWebApiApplication)
